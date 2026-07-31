@@ -3,11 +3,13 @@ import {
   Routes,
   Route,
   NavLink,
+  Navigate,
 } from "react-router-dom";
 import logo from "../logo.svg";
 import LazyPage1 from "../01-lazyload/pages/LazyPage1";
 import LazyPage2 from "../01-lazyload/pages/LazyPage2";
 import LazyPage3 from "../01-lazyload/pages/LazyPage3";
+import { route } from "./Route";
 
 export const Navigation = () => {
   return (
@@ -16,7 +18,19 @@ export const Navigation = () => {
         <nav>
           <img src={logo} alt="React Logo" />
           <ul>
-            <li>
+            {route.map((route) => {
+              return (
+                <li key={route.name}>
+                  <NavLink
+                    to={route.to}
+                    className={({ isActive }) => (isActive ? "nav-active" : "")}
+                  >
+                    {route.name}
+                  </NavLink>
+                </li>
+              );
+            })}
+            {/* <li>
               <NavLink
                 to="/lazy1"
                 className={({ isActive }) => (isActive ? "nav-active" : "")}
@@ -39,14 +53,15 @@ export const Navigation = () => {
               >
                 Lazy 3
               </NavLink>
-            </li>
+            </li> */}
           </ul>
         </nav>
 
         <Routes>
-          <Route path="/lazy1" element={<LazyPage1 />} />
-          <Route path="/lazy2" element={<LazyPage2 />} />
-          <Route path="/lazy3" element={<LazyPage3 />} />
+          {route.map(({ name, path, Component }) => (
+            <Route key={name} path={path} element={<Component />} />
+          ))}
+          <Route path="/*" element={<Navigate to={route[0].to} replace />} />
         </Routes>
       </div>
     </Router>
