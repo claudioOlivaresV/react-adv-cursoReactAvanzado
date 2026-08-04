@@ -1,4 +1,4 @@
-import { JSX } from "react";
+import { JSX, lazy, LazyExoticComponent } from "react";
 import LazyPage1 from "../01-lazyload/pages/LazyPage1";
 import LazyPage2 from "../01-lazyload/pages/LazyPage2";
 import LazyPage3 from "../01-lazyload/pages/LazyPage3";
@@ -6,20 +6,25 @@ import LazyPage3 from "../01-lazyload/pages/LazyPage3";
 interface Route {
   to: string;
   path: string;
-  Component: () => JSX.Element;
+  Component: LazyExoticComponent<() => JSX.Element> | (() => JSX.Element);
   name: string;
 }
+
+const lazy1 = lazy(() => import("../01-lazyload/pages/LazyPage1"));
+const lazy2 = lazy(() => import("../01-lazyload/pages/LazyPage2"));
+const lazy3 = lazy(() => import("../01-lazyload/pages/LazyPage3"));
+
 export const route: Route[] = [
   {
     to: "/lazy1",
     path: "lazy1",
-    Component: LazyPage1,
+    Component: lazy1,
     name: "Lazy-1",
   },
   {
     to: "/lazy2",
     path: "lazy2",
-    Component: LazyPage2,
+    Component: lazy2,
     name: "Lazy-2",
   },
   {
