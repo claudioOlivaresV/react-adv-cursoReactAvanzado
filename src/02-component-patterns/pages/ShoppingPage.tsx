@@ -1,5 +1,9 @@
 import React from "react";
-import { ProductCard } from "../components/ProductCard";
+import {
+  ProductCard,
+  ProductImage,
+  ProductTitle,
+} from "../components/ProductCard";
 
 const product = {
   id: "1",
@@ -13,8 +17,11 @@ export const ShoppingPage = () => {
       <h1>Shopping Page</h1>
       <hr />
       <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap" }}>
-        <ProductCard product={product} />
-        <ProductCard product={product} />
+        <ProductCard product={product}>
+          <ProductImage />
+          <ProductTitle title={product.title} />
+        </ProductCard>
+        {/* <ProductCard product={product} /> */}
       </div>
     </div>
   );
